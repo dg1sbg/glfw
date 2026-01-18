@@ -46,10 +46,29 @@
            (error 'glfw-error :operation ',call :code code 
 		  :message (cffi:foreign-string-to-lisp (cffi:mem-aref str-address :pointer) :encoding :utf-8)))))))
 
+(defun sanitize-xdg-runtime-dir ()
+  (let ((var (uiop:getenv "XDG_RUNTIME_DIR")))
+    (when (or (null var) (string/= "" var) (not (probe-file var)))
+      (flet ((try (dir)
+               (when (probe-file dir)
+                 (let* ((sub (merge-pathnames "glfw-tmp-check/" dir))
+                        (created (ignore-errors (ensure-directories-exist sub))))
+                   (when created
+                     (uiop:delete-empty-directory sub)
+                     dir)))))
+        (let ((dir (or (try (format NIL "/run/user/~d/" (cffi:foreign-funcall "getuid" :int)))
+                       (try "/tmp/")
+                       (try "/var/tmp/")
+                       (try (merge-pathnames ".cache/" (user-homedir-pathname)))
+                       (try (user-homedir-pathname))
+                       "/")))
+          (setf (uiop:getenv "XDG_RUNTIME_DIR") dir)
+          dir)))))
 
 (defun init (&rest args &key platform joystick-hat-buttons angle-platform-type cocoa-chdir-resources cocoa-menubar x11-xcb-vulkan-surface)
   (declare (ignore platform joystick-hat-buttons angle-platform-type cocoa-chdir-resources cocoa-menubar x11-xcb-vulkan-surface))
   (unless *initialized*
+    #+linux (sanitize-xdg-runtime-dir)
     (unless (cffi:foreign-library-loaded-p 'glfw:libglfw)
       (cffi:load-foreign-library 'glfw:libglfw))
     (loop for (k v) on args by #'cddr
