@@ -1,18 +1,15 @@
-# Release notes for version 3.5 {#news}
+# Release notes for version 3.6 {#news}
 
 [TOC]
 
 
 ## New features {#features}
 
-### Unlimited mouse buttons {#unlimited_mouse_buttons}
+### Key translations with modifiers {#glfwGetKeyNameModifiers}
 
-GLFW now has an input mode which allows an unlimited number of mouse buttons to
-be reported by the mouse buttton callback, rather than just the associated
-[mouse button tokens](@ref buttons). This allows using mouse buttons with
-values over 8. For compatibility with older versions, the
-@ref GLFW_UNLIMITED_MOUSE_BUTTONS input mode needs to be set to make use of
-this.
+GLFW now provides the @ref glfwGetKeyNameModifiers function to obtain the native
+key translation including active modifier sets in order to accurately display
+key state and handle key chords in the presence of shift and other modifiers.
 
 ## Caveats {#caveats}
 
@@ -24,14 +21,15 @@ this.
 
 ### New functions {#new_functions}
 
+ - @ref glfwGetKeyNameModifiers
+
 ### New types {#new_types}
 
 ### New constants {#new_constants}
 
-- @ref GLFW_UNLIMITED_MOUSE_BUTTONS
-
 ## Release notes for earlier versions {#news_archive}
 
+- [Release notes for 3.5](https://www.glfw.org/docs/3.5/news.html)
 - [Release notes for 3.4](https://www.glfw.org/docs/3.4/news.html)
 - [Release notes for 3.3](https://www.glfw.org/docs/3.3/news.html)
 - [Release notes for 3.2](https://www.glfw.org/docs/3.2/news.html)
