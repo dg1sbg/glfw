@@ -132,6 +132,7 @@
    #:set-input-mode
    #:raw-mouse-motion-supported
    #:get-key-name
+   #:get-key-name-modifiers
    #:get-key-scancode
    #:get-key
    #:get-mouse-button

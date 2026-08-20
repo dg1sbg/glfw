@@ -602,6 +602,7 @@
 (defglfwfun "glfwSetInputMode" :void ((window :pointer) (mode flag) (value flag)))
 (defglfwfun "glfwRawMouseMotionSupported" :bool ())
 (defglfwfun "glfwGetKeyName" :string ((key key) (scancode :int)))
+(defglfwfun "glfwGetKeyNameModifiers" :string ((key key) (scancode :int) (modifiers modifier)))
 (defglfwfun "glfwGetKeyScancode" :int ((key key)))
 (defglfwfun "glfwGetKey" key-state ((window :pointer) (key key)))
 (defglfwfun "glfwGetMouseButton" key-state ((window :pointer) (button mouse-button)))
