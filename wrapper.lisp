@@ -623,9 +623,9 @@
     (setf (cffi:mem-aref str-address :pointer) str)
     (let ((code (glfw:get-error str-address)))
       (unless (eql :no-error code)
-        (error 'glfw-error :operation 'poll-events :code code :message
-               (cffi:foreign-string-to-lisp
-                (cffi:mem-aref str-address :pointer) :encoding :utf-8))))))
+        (cerror "Ignore the error" 'glfw-error :operation 'poll-events :code code :message
+                (cffi:foreign-string-to-lisp
+                 (cffi:mem-aref str-address :pointer) :encoding :utf-8))))))
 
 (defmethod key-state (key (window window))
   (glfw get-key (pointer window) key))
