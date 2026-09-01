@@ -813,6 +813,16 @@ See WINDOW (type)")
     "Request attention for the window.
 
 See WINDOW (type)")
+
+  (function key-name
+    "Request key name translation.
+
+Attempts to translate a given key or code (along with a set of
+modifiers) to a potential input string that would appear on the key of
+the user's keyboard in order to produce the given key.
+
+If ERRORP is T, an error is signalled if the translation fails.
+Otherwise NIL is returned.")
   
   (function monitor
     "Access the current monitor the window resides on.

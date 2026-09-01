@@ -36,15 +36,20 @@
   (:report (lambda (c s) (format s "GLFW call~@[ to ~a~] failed~@[ with ~a~]~@[:~%  ~a~]"
                                  (operation c) (code c) (message c)))))
 
+(defun get-error (&key ignore operation)
+  (if ignore
+      (glfw:get-error (cffi:null-pointer))
+      (cffi:with-foreign-objects ((str :pointer) (str-address :pointer))
+        (setf (cffi:mem-aref str-address :pointer) str)
+        (let ((code (glfw:get-error str-address)))
+          (unless (eql :no-error code)
+            (cerror "Ignore the error" 'glfw-error :operation operation :code code :message
+                    (cffi:foreign-string-to-lisp
+                     (cffi:mem-aref str-address :pointer) :encoding :utf-8)))))))
+
 (defmacro glfw (call &rest args)
   `(prog1 (,(find-symbol (string call) "GLFW") ,@args)
-     (cffi:with-foreign-objects ((str :pointer)
-				 (str-address :pointer))
-       (setf (cffi:mem-aref str-address :pointer) str)
-       (let ((code (glfw:get-error str-address)))
-         (unless (eql :no-error code)
-           (error 'glfw-error :operation ',call :code code 
-		  :message (cffi:foreign-string-to-lisp (cffi:mem-aref str-address :pointer) :encoding :utf-8)))))))
+     (get-error :operation 'poll-events)))
 
 (defun sanitize-xdg-runtime-dir ()
   (let ((var (uiop:getenv "XDG_RUNTIME_DIR")))
@@ -548,6 +553,13 @@
   (glfw request-window-attention (pointer window))
   window)
 
+(defun key-name (key &key modifiers errorp)
+  (or (etypecase key
+        (symbol (glfw:get-key-name-modifiers key 0 modifiers))
+        (integer (glfw:get-key-name-modifiers 0 key modifiers)))
+      (get-error :operation 'glfw:get-key-name-modifiers
+                 :ignore (not errorp))))
+
 (defun find-window-monitor (window)
   (let* ((monitors (list-monitors))
          (best (first monitors)))
@@ -619,13 +631,7 @@
     (null (glfw:poll-events))
     ((eql T) (glfw:wait-events))
     (real (glfw:wait-events-timeout (float timeout 0d0))))
-  (cffi:with-foreign-objects ((str :pointer) (str-address :pointer))
-    (setf (cffi:mem-aref str-address :pointer) str)
-    (let ((code (glfw:get-error str-address)))
-      (unless (eql :no-error code)
-        (cerror "Ignore the error" 'glfw-error :operation 'poll-events :code code :message
-                (cffi:foreign-string-to-lisp
-                 (cffi:mem-aref str-address :pointer) :encoding :utf-8))))))
+  (get-error :operation 'glfw:poll-events))
 
 (defmethod key-state (key (window window))
   (glfw get-key (pointer window) key))

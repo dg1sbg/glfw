@@ -317,6 +317,7 @@
    #:hide
    #:focus
    #:request-attention
+   #:key-name
    #:monitor
    #:attribute
    #:input-mode
