@@ -557,8 +557,9 @@
   (or (etypecase key
         (symbol (glfw:get-key-name-modifiers key 0 modifiers))
         (integer (glfw:get-key-name-modifiers 0 key modifiers)))
-      (get-error :operation 'glfw:get-key-name-modifiers
-                 :ignore (not errorp))))
+      (progn (get-error :operation 'glfw:get-key-name-modifiers
+                        :ignore (not errorp))
+             NIL)))
 
 (defun find-window-monitor (window)
   (let* ((monitors (list-monitors))
