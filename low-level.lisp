@@ -173,7 +173,8 @@
   (:alt                #x04)
   (:super              #x08)
   (:caps-lock          #x10)
-  (:num-lock           #x20))
+  (:num-lock           #x20)
+  (:alt-gr             #x40))
 
 (cffi:defcenum gamepad-button
   (:a                  0)
