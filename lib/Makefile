@@ -8,6 +8,8 @@ ifeq ($(UNAME_M),x86_64)
 	ARCH = amd64
 else ifneq ($(filter %86,$(UNAME_M)),)
 	ARCH = i686
+else ifeq ($(UNAME_M),arm64)
+	ARCH = arm64
 else ifeq ($(UNAME_M),aarch64)
 	ARCH = arm64
 else ifneq ($(filter %arm,$(UNAME_M)),)
