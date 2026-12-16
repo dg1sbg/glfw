@@ -471,35 +471,35 @@
       NIL)))
 
 (defgeneric debug-log (window source type id severity message))
-(cffi:defcallback debug-log :void ((source %gl::enum) (type %gl::enum) (id :uint) (severity %gl::enum)
+(cffi:defcallback debug-log :void ((source :uint) (type :uint) (id :uint) (severity :uint)
                                    (length :size) (message :pointer) (window :pointer))
   (restart-case (let ((window-ptr window) (window (resolve-window window)))
                   (if window
                       ;; Special handling to decode the message
                       (debug-log window
                                  (case source
-                                   (:debug-source-api-khr :api)
-                                   (:debug-source-window-system-khr :window-system)
-                                   (:debug-source-shader-compiler-khr :shader-compiler)
-                                   (:debug-source-third-party-khr :third-party)
-                                   (:debug-source-application-khr :application)
-                                   (:debug-source-other-khr :other)
+                                   (#x8246 :api)
+                                   (#x8247 :window-system)
+                                   (#x8248 :shader-compiler)
+                                   (#x8249 :third-party)
+                                   (#x824A :application)
+                                   (#x824B :other)
                                    (T source))
                                  (case type
-                                   (:debug-type-error-khr :error)
-                                   (:debug-type-deprecated-behavior-khr :deprecated-behavior)
-                                   (:debug-type-undefined-behavior-khr :undefined-behavior)
-                                   (:debug-type-portability-khr :portability)
-                                   (:debug-type-performance-khr :performance)
-                                   (:debug-type-other-khr :other)
-                                   (:debug-type-marker-khr :marker)
+                                   (#x824C :error)
+                                   (#x824D :deprecated-behavior)
+                                   (#x824E :undefined-behavior)
+                                   (#x824F :portability)
+                                   (#x8250 :performance)
+                                   (#x8251 :other)
+                                   (#x8268 :marker)
                                    (T type))
                                  id
                                  (case severity
-                                   (:debug-severity-high-khr :high)
-                                   (:debug-severity-medium-khr :medium)
-                                   (:debug-severity-low-khr :low)
-                                   (:debug-severity-notification-khr :notification)
+                                   (#x9146 :high)
+                                   (#x9147 :medium)
+                                   (#x9148 :low)
+                                   (#x826B :notification)
                                    (T severity))
                                  (cffi:foreign-string-to-lisp message :count length))
                       (format *error-output*
